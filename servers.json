@@ -1,0 +1,6 @@
+{
+  "about": "Servers shown in Drill Studio's Multiplayer tab. The official server is built into the app; add more here and every copy of the app lists them.",
+  "servers": [
+    { "name": "Official server", "url": "wss://drill-studio-relay.onrender.com" }
+  ]
+}
