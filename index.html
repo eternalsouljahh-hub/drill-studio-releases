@@ -180,6 +180,7 @@
         <div class="faq">
           <details><summary>Do I need an account?</summary><p>No. Everything works without one. A free account (sign in with an email code, no password) keeps your ranked record, progress and membership the same on every computer, and gives you a username and a <a href="leaderboard.html">public player page</a>.</p></details>
           <details><summary>Is Drill Studio really free?</summary><p>Yes. Every drill, mode, challenge and online feature is free, with no ads, and you don’t need an account. Only detailed AI critiques cost money, and everyone gets 5 quick critiques a month free.</p></details>
+          <details><summary>Why does Windows warn me when I install it?</summary><p>Windows SmartScreen warns about new apps that aren't code-signed yet. Click <b>More info → Run anyway</b>. We're waiting for Microsoft to approve our code-signing certificate; once it's approved, new versions are signed and the warning goes away. See <a href="#download">Download</a>.</p></details>
           <details><summary>What do I need to run it?</summary><p>A Windows 10 or 11 PC. A drawing tablet is recommended (pen pressure is supported) but a mouse works. A Mac version isn't available yet.</p></details>
           <details><summary>What's the difference between quick and detailed critiques?</summary><p>A quick critique gives three short tips. A detailed critique says what's working, lists up to three fixes in order of importance with how to fix them, and suggests a drill to practise next.</p></details>
           <details><summary>How do I cancel my membership?</summary><p>In Drill Studio open ☰ → AI critique → Manage or cancel. That opens Stripe's billing page, where you can cancel or switch between monthly and yearly. You keep your critiques until the end of the period you've paid for.</p></details>
@@ -195,7 +196,28 @@
       <div class="wrap">
         <h2>Start practising today</h2>
         <p>Free for Windows 10 and 11. Installs in seconds, no admin rights needed, and updates itself.</p>
-        <a class="btn primary" href="https://github.com/eternalsouljahh-hub/drill-studio-releases/releases/latest">Download for Windows</a>
+        <div class="dl-grid">
+          <div class="dl-card main">
+            <span class="dl-tag">Recommended</span>
+            <h3>Installer</h3>
+            <p class="dl-file">Drill.Studio.Setup.exe · about 2 MB</p>
+            <p>Adds Drill Studio to your Start menu and keeps it up to date automatically. Pick this one if you're not sure.</p>
+            <a class="btn primary" href="https://github.com/eternalsouljahh-hub/drill-studio-releases/releases/latest/download/Drill.Studio.Setup.exe">Download the installer</a>
+          </div>
+          <div class="dl-card">
+            <h3>Portable</h3>
+            <p class="dl-file">Drill.Studio.Portable.exe · about 6 MB</p>
+            <p>Runs without installing, for example from a USB stick or a computer where you can't install apps. It doesn't update itself.</p>
+            <a class="btn" href="https://github.com/eternalsouljahh-hub/drill-studio-releases/releases/latest/download/Drill.Studio.Portable.exe">Download the portable app</a>
+          </div>
+        </div>
+        <div class="dl-warning">
+          <h3>⚠️ "Windows protected your PC"?</h3>
+          <p>Windows shows this for new apps that don't carry a code-signing certificate yet. It doesn't mean anything is wrong with the file. To continue, click <b>More info</b>, then <b>Run anyway</b>.</p>
+          <p><b>When it will be fixed:</b> we've applied for a Microsoft code-signing certificate and are waiting for Microsoft to finish verifying our identity, which can take a few weeks. As soon as it's approved, new versions will be signed with the publisher's name, and the warning will go away. If you installed with the installer, you'll get the signed version automatically as an update.</p>
+          <p class="small">Only download Drill Studio from this website or our <a href="https://github.com/eternalsouljahh-hub/drill-studio-releases/releases/latest">GitHub releases page</a>. Questions: <a href="mailto:support@drill-studio.com">support@drill-studio.com</a></p>
+        </div>
+        <p class="small muted">Mac version: not available yet. <a href="https://github.com/eternalsouljahh-hub/drill-studio-releases/releases/latest">All files and release notes</a></p>
       </div>
     </section>
   </main>
