@@ -1,0 +1,36 @@
+# Drill Studio
+
+> Drill Studio is a free Windows app for practising drawing fundamentals a few minutes a day. Short exercises for lines, ellipses, perspective, 3D forms, gesture drawing and shading score every stroke, show what the correct drawing would have been, and build a daily practice plan around the learner's weakest skill. There are no ads and no account is required. Only optional AI critiques cost money.
+
+Who it is for: beginners and self-taught artists who want structured, measurable practice of drawing fundamentals (the kind of exercises taught in courses such as Drawabox), on a computer with a drawing tablet or a mouse.
+
+## Key facts
+
+- Platform: Windows 10 and 11. No Mac version yet.
+- Price: free. Optional AI critique: membership $4.99/month or $39.99/year (200 detailed critiques a month), or a $1.99 pack of 50. Everyone gets 5 quick critiques a month free.
+- Input: pressure-sensitive drawing tablets are supported; a mouse works.
+- Privacy: drawings stay on the user's computer; accounts are optional (email code, no password).
+- Download: https://drill-studio.com/#download
+- Contact: support@drill-studio.com
+
+## What it includes
+
+- Scored line drills: ghosted lines, hitting targets, circles, ellipses and curves, graded for accuracy and smoothness.
+- Ellipses along an axis, with the correct ellipse drawn over the learner's attempt.
+- Perspective: 1, 2 and 3-point guides and a snapping perspective ruler.
+- Solid forms: box extrusion, cube grids, cubes from a corner, cylinders, rotation and stacking, graded by angle, with the missing edges shown after checking.
+- Gesture drawing: timed sessions from 30 seconds to 10 minutes using built-in mannequin poses or the learner's own photos.
+- Light and shading on spheres, cubes, cylinders and cones, with a value map.
+- A daily plan aimed at the weakest area, streaks, a skill test, a progress gallery, XP and achievements.
+- Timed challenges, ranked online multiplayer, rooms with friends and moderated chat.
+- A real canvas with brushes, layers, shapes, reference images and copy studies.
+- Optional AI critique of any drawing, powered by Claude from Anthropic.
+
+## Pages
+
+- [Home and features](https://drill-studio.com/): what the app does, pricing, FAQ and download
+- [How Drill Studio compares](https://drill-studio.com/compare.html): Drill Studio next to Drawabox, Line of Action, Proko and general drawing programs
+- [Leaderboard](https://drill-studio.com/leaderboard.html): ranked multiplayer standings
+- [Privacy policy](https://drill-studio.com/privacy.html)
+- [Terms](https://drill-studio.com/terms.html)
+- [Refunds and cancellation](https://drill-studio.com/refunds.html)
