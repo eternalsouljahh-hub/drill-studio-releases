@@ -105,40 +105,47 @@
         <div class="note">Free to use, no ads. Accounts are optional. Optional AI critique from $1.99.</div>
         <div class="gallery" id="gallery" aria-roledescription="carousel" aria-label="Screenshots of Drill Studio">
           <div class="g-stage shot">
-            <figure class="g-slide on"><img src="img/draw.jpg" alt="Drill Studio with a construction drawing of a box, a sphere and a cylinder in two-point perspective" width="1280" height="782"><figcaption>A real canvas: perspective guides, layers and pressure-sensitive brushes</figcaption></figure>
-            <figure class="g-slide"><img src="img/shots/lines.jpg" alt="The Ghosted lines drill: straight lines drawn between target dots, with a score of 73 and a chart of recent scores" width="1280" height="782" loading="lazy"><figcaption>Every stroke is scored: line drills grade accuracy and smoothness</figcaption></figure>
-            <figure class="g-slide"><img src="img/shots/ellipses.jpg" alt="Ellipses along an axis: hand-drawn ellipses on a red line, with the correct ellipse for each shown in teal" width="1280" height="782" loading="lazy"><figcaption>See the correct answer: the ideal ellipse is drawn over each of yours</figcaption></figure>
-            <figure class="g-slide"><img src="img/shots/cubes.jpg" alt="Cubes from a corner: four cubes completed from three red edges, checked, with the correct edges in teal and hidden edges dashed" width="1280" height="782" loading="lazy"><figcaption>Solid forms: finish cubes from a corner, then check against the real cube</figcaption></figure>
-            <figure class="g-slide"><img src="img/gesture.jpg" alt="Gesture drawing mode with a built-in mannequin pose next to a quick figure sketch" width="1280" height="782" loading="lazy"><figcaption>Timed gesture drawing with built-in poses or your own photos</figcaption></figure>
-            <figure class="g-slide"><img src="img/critique.jpg" alt="The AI critique window showing a detailed critique of a perspective drawing" width="871" height="573" loading="lazy"><figcaption>Optional AI critique: what's working and what to fix first</figcaption></figure>
+            <div class="g-track" tabindex="0" aria-label="Screenshots, scroll sideways for more">
+              <figure class="g-slide"><img src="img/draw.jpg" alt="Drill Studio with a construction drawing of a box, a sphere and a cylinder in two-point perspective" width="1280" height="782"><figcaption>A real canvas: perspective guides, layers and pressure-sensitive brushes</figcaption></figure>
+              <figure class="g-slide"><img src="img/shots/lines.jpg" alt="The Ghosted lines drill: straight lines drawn between target dots, with a score of 73 and a chart of recent scores" width="1280" height="782" loading="lazy"><figcaption>Every stroke is scored: line drills grade accuracy and smoothness</figcaption></figure>
+              <figure class="g-slide"><img src="img/shots/ellipses.jpg" alt="Ellipses along an axis: hand-drawn ellipses on a red line, with the correct ellipse for each shown in teal" width="1280" height="782" loading="lazy"><figcaption>See the correct answer: the ideal ellipse is drawn over each of yours</figcaption></figure>
+              <figure class="g-slide"><img src="img/shots/cubes.jpg" alt="Cubes from a corner: four cubes completed from three red edges, checked, with the correct edges in teal and hidden edges dashed" width="1280" height="782" loading="lazy"><figcaption>Solid forms: finish cubes from a corner, then check against the real cube</figcaption></figure>
+              <figure class="g-slide"><img src="img/gesture.jpg" alt="Gesture drawing mode with a built-in mannequin pose next to a quick figure sketch" width="1280" height="782" loading="lazy"><figcaption>Timed gesture drawing with built-in poses or your own photos</figcaption></figure>
+              <figure class="g-slide"><img src="img/critique.jpg" alt="The AI critique window showing a detailed critique of a perspective drawing" width="871" height="573" loading="lazy"><figcaption>Optional AI critique: what's working and what to fix first</figcaption></figure>
+            </div>
             <button class="g-nav prev" type="button" aria-label="Previous screenshot">‹</button>
             <button class="g-nav next" type="button" aria-label="Next screenshot">›</button>
           </div>
           <div class="g-caption" aria-live="polite"></div>
-          <div class="g-thumbs" role="tablist" aria-label="Choose a screenshot"></div>
+          <div class="g-dots" role="tablist" aria-label="Choose a screenshot"></div>
         </div>
         <script>
         (function () {
-          var g = document.getElementById('gallery'); if (!g) return;
-          var slides = [].slice.call(g.querySelectorAll('.g-slide')), cap = g.querySelector('.g-caption'), thumbs = g.querySelector('.g-thumbs'), i = 0;
+          var g = document.getElementById("gallery"); if (!g) return;
+          var track = g.querySelector(".g-track"), slides = [].slice.call(g.querySelectorAll(".g-slide")), cap = g.querySelector(".g-caption"), dots = g.querySelector(".g-dots"), i = -1;
           slides.forEach(function (s, n) {
-            var b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab');
-            b.setAttribute('aria-label', 'Screenshot ' + (n + 1) + ': ' + s.querySelector('figcaption').textContent);
-            var im = document.createElement('img'); im.src = s.querySelector('img').src; im.alt = ''; im.loading = 'lazy'; b.appendChild(im);
-            b.onclick = function () { show(n); }; thumbs.appendChild(b);
+            var b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab");
+            b.setAttribute("aria-label", "Screenshot " + (n + 1) + " of " + slides.length);
+            b.onclick = function () { go(n); }; dots.appendChild(b);
           });
-          function show(n) {
-            i = (n + slides.length) % slides.length;
-            slides.forEach(function (s, k) { s.classList.toggle('on', k === i); });
-            [].forEach.call(thumbs.children, function (t, k) { t.classList.toggle('on', k === i); t.setAttribute('aria-selected', k === i); });
-            cap.textContent = slides[i].querySelector('figcaption').textContent;
+          function mark(n) {
+            if (n === i) return; i = n;
+            [].forEach.call(dots.children, function (d, k) { d.classList.toggle("on", k === i); d.setAttribute("aria-selected", k === i); });
+            cap.textContent = slides[i].querySelector("figcaption").textContent;
+            g.querySelector(".prev").disabled = i === 0; g.querySelector(".next").disabled = i === slides.length - 1;
           }
-          g.querySelector('.prev').onclick = function () { show(i - 1); };
-          g.querySelector('.next').onclick = function () { show(i + 1); };
-          g.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); });
-          var x0 = null; g.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-          g.addEventListener('touchend', function (e) { if (x0 == null) return; var d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) show(i + (d < 0 ? 1 : -1)); x0 = null; });
-          show(0);
+          function go(n) { n = Math.max(0, Math.min(slides.length - 1, n)); track.scrollTo({ left: n * track.clientWidth, behavior: "smooth" }); mark(n); }
+          if ("IntersectionObserver" in window) {
+            var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) mark(slides.indexOf(e.target)); }); }, { root: track, threshold: 0.6 });
+            slides.forEach(function (s) { io.observe(s); });
+          } else {
+            var t; track.addEventListener("scroll", function () { clearTimeout(t); t = setTimeout(function () { mark(Math.round(track.scrollLeft / track.clientWidth)); }, 80); }, { passive: true });
+          }
+          g.querySelector(".prev").onclick = function () { go(i - 1); };
+          g.querySelector(".next").onclick = function () { go(i + 1); };
+          track.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") { e.preventDefault(); go(i - 1); } if (e.key === "ArrowRight") { e.preventDefault(); go(i + 1); } });
+          window.addEventListener("resize", function () { track.scrollLeft = i * track.clientWidth; });
+          mark(0);
         })();
         </script>
       </div>
