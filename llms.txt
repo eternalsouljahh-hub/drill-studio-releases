@@ -9,7 +9,7 @@ Who it is for: beginners and self-taught artists who want structured, measurable
 - Platform: Windows 10 and 11. No Mac version yet.
 - Price: free. Optional AI critique: membership $4.99/month or $39.99/year (200 detailed critiques a month), or a $1.99 pack of 50. Everyone gets 5 quick critiques a month free.
 - Input: pressure-sensitive drawing tablets are supported; a mouse works.
-- Code-signed: yes, since version 0.3.2 (Microsoft-issued certificate, publisher Khalil Bailey).
+- Code-signed: yes, since version 0.3.2 (Microsoft-issued certificate; Windows shows a verified publisher).
 - Privacy: drawings stay on the user's computer; accounts are optional (email code, no password).
 - Download: https://drill-studio.com/#download
 - Contact: support@drill-studio.com
